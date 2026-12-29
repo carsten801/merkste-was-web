@@ -7,6 +7,7 @@
     const l = chosen() || browser(); root.lang = l; document.title = T[l];
     // Keep a manual choice when moving between the pages.
     document.querySelectorAll('a[data-page]').forEach(a => { a.href = a.dataset.page + (chosen() ? '#' + l : ''); });
+    document.querySelectorAll('a[data-href-de]').forEach(a => { a.href = l === 'de' ? a.dataset.hrefDe : a.dataset.hrefEn; });
   };
   set(); addEventListener('hashchange', set); addEventListener('DOMContentLoaded', set);
 }

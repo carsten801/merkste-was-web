@@ -28,8 +28,11 @@ h2{font-size:clamp(28px,4.2vw,56px);line-height:1.14;font-weight:250;font-stretc
 .k{display:inline-block}
 .b p{max-width:32em;color:#c3cfce;text-wrap:balance}
 footer{position:relative;padding-block:24px 84px;font-size:16px}nav{justify-content:center;gap:4px 28px}
-/* Luger, the face of Siehste: a fine line drawing at the lower edge whose eyes are two compass needles. Touched, he shows his colours. */
-.luger{position:absolute;right:clamp(24px,6vw,88px);bottom:0;width:56px;height:52px;overflow:clip;overflow-clip-margin:0}
+/* Luger, the face of Siehste: hangs around in the lower corner all the time, a fine line drawing whose eyes are two compass needles. Touched, he shows his colours. */
+.luger{position:fixed;z-index:1;right:clamp(16px,3vw,44px);bottom:0;width:56px;height:52px;text-decoration:none}
+.box{position:absolute;inset:0;overflow:hidden}
+.t{position:absolute;right:calc(100% + 6px);bottom:4px;padding:4px 8px;font-size:15px;line-height:1.4;white-space:nowrap;color:#e9ece8;background:#04161b;box-shadow:0 0 14px 10px #04161b;opacity:0;transform:translateX(8px);transition:opacity .35s,transform .35s;pointer-events:none}
+.luger:is(:hover,:focus-visible,:active) .t{opacity:1;transform:none}
 .luger svg{position:absolute;left:4px;bottom:0;width:48px;height:32px;overflow:visible;transform:translateY(34px);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .up svg{transform:translateY(5px)}
 .luger *{vector-effect:non-scaling-stroke}
@@ -41,7 +44,6 @@ footer{position:relative;padding-block:24px 84px;font-size:16px}nav{justify-cont
 .luger:is(:hover,:focus-visible,:active) .n{opacity:0}
 .luger:is(:hover,:focus-visible,:active) .l{fill:#fbf1f3;stroke:#fbf1f3}
 .luger:is(:hover,:focus-visible,:active) .d{fill:#ff2e88;stroke:#ff2e88}
-@media(max-width:600px){.luger{right:50%;margin-right:-28px}}
 @media(prefers-reduced-motion:reduce){.luger svg{transform:translateY(5px)}}
 </style>
 </head>
@@ -50,14 +52,15 @@ footer{position:relative;padding-block:24px 84px;font-size:16px}nav{justify-cont
 <main><section class="a pad"><h1 data-clear>merkste was</h1></section>
 <section class="b pad"><h2 data-clear><span lang="de">Immer nur geradeaus ist auch keine Richtung.</span><span lang="en">Always straight ahead is no direction either.</span></h2><p data-clear><span lang="de"><span class="k">Hier wächst etwas.</span> <span class="k">Was genau, steht noch nicht da.</span></span><span lang="en"><span class="k">Something is growing here.</span> <span class="k">What exactly, it doesn’t say yet.</span></span></p></section></main>
 <footer><nav class="pad" aria-label="Links" data-clear>
-<a href="https://www.linkedin.com/in/carsten-kaddatz-marx/">LinkedIn</a>
 <a href="impressum.html" data-page="impressum.html"><span lang="de">Impressum und Datenschutz</span><span lang="en">Legal notice and privacy</span></a>
 <a href="#en" lang="de" hreflang="en" aria-label="English version">EN</a><a href="#de" lang="en" hreflang="de" aria-label="Deutsche Version">DE</a>
 </nav>
-<a class="luger" href="https://apps.apple.com/app/id6852102146" aria-label="Siehste, App Store" title="Siehste" data-clear>
-<svg id="luger" viewBox="0 0 600 400" aria-hidden="true"><path class="l d" d="M0 420V300A300 300 0 0 1 600 300V420"/><circle class="l" cx="170" cy="242" r="124"/><circle class="l" cx="430" cy="242" r="124"/>
+<!-- Always the German store: the app is not available in the US, and a link without a country opens the US store. -->
+<a class="luger" href="https://apps.apple.com/de/app/id6852102146?l=en-GB" data-href-de="https://apps.apple.com/de/app/siehste-fotos-collagen/id6852102146" data-href-en="https://apps.apple.com/de/app/id6852102146?l=en-GB" data-clear>
+<span class="t"><span lang="de">Siehste im App Store laden</span><span lang="en">Get Siehste on the App Store</span></span>
+<span class="box"><svg id="luger" viewBox="0 0 600 400" aria-hidden="true"><path class="l d" d="M0 420V300A300 300 0 0 1 600 300V420"/><circle class="l" cx="170" cy="242" r="124"/><circle class="l" cx="430" cy="242" r="124"/>
 <g class="p"><circle cx="170" cy="242" r="68" fill="#14232a"/><circle cx="430" cy="242" r="68" fill="#14232a"/><circle cx="194" cy="216" r="21" fill="#fbf1f3"/><circle cx="454" cy="216" r="21" fill="#fbf1f3"/></g>
-<path class="n" d="M100 242h140"/><path class="n" d="M360 242h140"/></svg></a>
+<path class="n" d="M100 242h140"/><path class="n" d="M360 242h140"/></svg></span></a>
 </footer>
 <script src="scene.js"></script>
 <script src="kompass.js"></script>
