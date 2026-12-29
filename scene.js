@@ -1,7 +1,9 @@
-// Shared by all pages: smoothed pointer and scroll progress.
+// Shared by all pages: smoothed pointer, scroll progress and the flight of the little figure.
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const P = { x: innerWidth * .68, y: innerHeight * .4, tx: 0, ty: 0, used: false, scroll: 0 };
 P.tx = P.x; P.ty = P.y;
+// While he flies: position, direction and progress. The needles read it.
+const F = { on: false, x: 0, y: 0, a: 0, u: 0 };
 addEventListener('pointermove', e => { P.tx = e.clientX; P.ty = e.clientY; P.used = true; }, { passive: true });
 addEventListener('pointerdown', e => { P.tx = e.clientX; P.ty = e.clientY; P.used = true; }, { passive: true });
 addEventListener('touchmove', e => { P.tx = e.touches[0].clientX; P.ty = e.touches[0].clientY; P.used = true; }, { passive: true });
